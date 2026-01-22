@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 45 96% 53%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 45 100% 94%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 45 96% 53%;
+
+    --radius: 0.5rem;
+
+    --chart-high: 0 84% 60%;
+    --chart-medium: 38 92% 50%;
+    --chart-low: 217 91% 60%;
+    --chart-success: 142 76% 36%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 13%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 45 96% 53%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 45 60% 20%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 45 96% 53%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-all duration-200;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl border border-border shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .kpi-card {
+    @apply bg-card rounded-xl border border-border p-6 shadow-sm;
+  }
+
+  .code-highlight {
+    @apply bg-accent border-l-4 border-primary;
+  }
+
+  .upload-zone {
+    @apply border-2 border-dashed border-border rounded-xl transition-all duration-300 hover:border-primary hover:bg-accent/50 cursor-pointer;
+  }
+
+  .upload-zone-active {
+    @apply border-primary bg-accent;
+  }
+
+  .severity-high {
+    @apply bg-destructive/10 text-destructive border border-destructive/20;
+  }
+
+  .severity-medium {
+    @apply bg-warning/10 text-warning border border-warning/20;
+  }
+
+  .severity-low {
+    @apply bg-info/10 text-info border border-info/20;
+  }
+
+  .console-output {
+    @apply bg-foreground text-background font-mono text-sm p-4 rounded-lg overflow-auto;
+  }
+
+  .nav-link {
+    @apply px-4 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 relative;
+  }
+
+  .nav-link-active {
+    @apply text-foreground font-medium;
+  }
+
+  .nav-link-active::after {
+    content: '';
+    @apply absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full;
+  }
+
+  .gauge-ring {
+    @apply stroke-primary;
+    stroke-linecap: round;
+  }
+
+  .issue-card {
+    @apply bg-card border border-border rounded-lg p-4 hover:border-primary/50 transition-all duration-200 cursor-pointer;
+  }
+
+  .issue-card-selected {
+    @apply border-primary bg-accent/30;
+  }
+
+  .fix-suggestion {
+    @apply bg-success/10 border border-success/20 rounded-lg p-4;
+  }
+
+  .task-badge-high {
+    @apply bg-destructive/10 text-destructive text-xs px-2 py-0.5 rounded-full font-medium;
+  }
+
+  .task-badge-med {
+    @apply bg-warning/10 text-warning text-xs px-2 py-0.5 rounded-full font-medium;
+  }
+
+  .task-badge-low {
+    @apply bg-info/10 text-info text-xs px-2 py-0.5 rounded-full font-medium;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-warning;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 3px;
+  }
+}
